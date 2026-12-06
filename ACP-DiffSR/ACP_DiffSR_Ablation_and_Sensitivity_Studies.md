@@ -87,11 +87,10 @@ The average inference times are comparable across all three settings, ranging fr
 Overall, these results demonstrate that correctly aligned timestep conditioning contributes to improved reconstruction fidelity. This finding further supports the use of timestep-conditioned feature interaction in the proposed ACP-DiffSR framework.
 
 
-Gate Strength vs. Diffusion Timestep
+
 
 ![Gate Strength vs. Diffusion Timestep](images/gate_strength_vs_timestep.png)
-
-*Mean GCI gate activation under Correct, Fixed, and Shuffled timestep conditioning strategies during the reverse diffusion process.*
+Fig. 4 Variation in mean GCI gate activation under different timestep conditioning strategiesduring the reverse diffusion process. Mean GCI gate activation under Correct, Fixed, and Shuffled timestep conditioning strategies during the reverse diffusion process.
 
 To further examine the behavior of the GCI module, the figure illustrates the variation in mean gate activation under three timestep conditioning strategies during the reverse diffusion process.
 
