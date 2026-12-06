@@ -3,6 +3,7 @@ Response to Comment
 
 1.	Several core ideas overlap with existing concepts, including timestep-aware conditioning, gated fusion and FiLM-like affine modulation, and NAFNet-style activation-free blocks with simple gating. The authors should clarify the methodological 
 novelty specific to MRI super-resolution and explain how the proposed framework advances beyond a combination of known components.
+
 **Response to Comment 1:**
 
 Thank you for this insightful comment. We agree that several individual operations adopted in ACP-DiffSR, including timestep-aware conditioning, gated feature fusion, FiLM-like affine modulation, and activation-free feature interactions, have been explored in previous studies. 
@@ -33,6 +34,7 @@ We sincerely appreciate the reviewer’s suggestion, which has helped us clarify
 Although the gate may vary indirectly as diffusion features change, the paper does not show whether it learns a meaningful guidance strategy across denoising stages. Comparisons among fixed fusion, ungated fusion, 
 feature-dependent gating, and explicitly timestep-conditioned gating under matched parameter budgets would help clarify this point. The authors could also examine gate values or guidance strength across timesteps and test the effect of fixing or shuffling the timestep condition.
 Response: Thanks for the comment. Following the suggestions of the reviewer, we have made a series of improvements in the revised version. These improvements are as follows:
+
 **Response to Comment 2:**
 
 Table 5. Reconstruction quality of four GCI variants on 1,000 test samples. Results are reported as mean ± standard deviation.
@@ -102,6 +104,7 @@ this analysis supports the role of timestep-aware gating in regulating condition
 
 3. Comparisons with the closest prior work are insufficient. The paper should discuss or compare against Eg-Diff and prior high-frequency diffusion methods for MRI super-resolution. Differences in input conditions, such as single- versus multi-contrast MRI, 
 should be clearly stated, and results obtained under different settings should not be compared directly.
+
 **Response to Comment 3:**
 
 Thank you for this valuable suggestion. We agree that the original manuscript did not sufficiently discuss closely related diffusion-based MRI super-resolution methods, particularly Eg-Diff and high-frequency diffusion approaches.
@@ -149,6 +152,7 @@ and the Timestep-Aware NAF (TANAF) module further modulates intermediate feature
 with input-derived anatomical guidance and timestep-aware feature interaction.
 
 4. The ablation study does not isolate the contributions of individual components. Table 3 adds HFSP, GCI, and TANAF sequentially, so it does not establish the effect of each component in other combinations or demonstrate that time-adaptive guidance is responsible for the observed gains.
+   
 **Response to Comment 4:**
 
 
@@ -177,6 +181,7 @@ Their integration enables ACP-DiffSR to achieve improved reconstruction accuracy
 5. There are some presentation inconsistencies. The title uses ACP-DIFFSR, whereas the main text and tables use ACP-DiffSR; In addition, the MSE values in Table 2 use inconsistent decimal precision: for example, 0.002 appears alongside 0.0025 and 0.0021 in the same column. Consistent precision would improve readability.
 If the authors address these concerns, particularly those regarding novelty and the validation of dynamic anatomical guidance, I would be willing to raise my score.
 Response: Thanks for the comment. Following the suggestions of the reviewer, we have made a series of improvements in the revised version. These improvements are as follows:
+
 **Response to Comment 5:**
 
 Thank you for pointing out these presentation inconsistencies. We have carefully revised the manuscript to improve its consistency and readability.
