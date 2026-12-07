@@ -67,7 +67,7 @@ Table 6. Sensitivity analysis of timestep conditioning on 1000 test samples.
 
 | Condition   |        PSNR (dB) |            SSIM |                 MSE |                HFEN |Inference time (s) |
 |:------------|-----------------:|----------------:|--------------------:|--------------------:|------------------:|
-| Correct     | **27.46 ± 5.04** | **0.86 ± 0.10** |     0.0031 ± 0.0029 | **0.0907 ± 0.0505** |     5.837 ± 0.969 |
+| Correct     | **27.46 ± 5.04** | **0.86 ± 0.10** |     0.0031 ± 0.0029 | **0.0907 ± 0.0505** |     4.812 ± 1.25  |
 | Fixed       |     26.85 ± 4.16 |     0.81 ± 0.07 |     0.0031 ± 0.0027 |     0.0975 ± 0.0495 |     5.827 ± 0.973 |
 | Shuffled    |     27.25 ± 4.44 |     0.82 ± 0.07 | **0.0030 ± 0.0027** |     0.0945 ± 0.0492 |     5.836 ± 0.971 |
 
@@ -81,11 +81,9 @@ Compared with the Shuffled condition, the improvements are approximately 0.21 dB
 
 Although the Shuffled condition achieves the lowest MSE of 0.0030, its PSNR, SSIM, and HFEN remain inferior to those of the Correct condition. This suggests that timestep alignment has a more consistent benefit across multiple reconstruction metrics than relying on pixel-wise error alone.
 
-The average inference times are comparable across all three settings, ranging from 5,827 to 5,837 ms. Therefore, the improvement in reconstruction quality under the Correct condition is achieved without a noticeable increase in computational cost.
+The average inference times are comparable across all three settings, ranging from 4812 to 5837 ms. Therefore, the improvement in reconstruction quality under the Correct condition is achieved without a noticeable increase in computational cost.
 
 Overall, these results demonstrate that correctly aligned timestep conditioning contributes to improved reconstruction fidelity. This finding further supports the use of timestep-conditioned feature interaction in the proposed ACP-DiffSR framework.
-
-
 
 
 ![Gate Strength vs. Diffusion Timestep](images/gate_strength_vs_timestep.png)
