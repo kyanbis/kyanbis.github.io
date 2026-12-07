@@ -119,7 +119,9 @@ We have additionally introduced a comparative summary of existing anatomical gui
 We sincerely appreciate the reviewer’s suggestion, which has helped us better position the contributions of our work.
 
 2 Related Work
+
 2.1 Diffusion-based MRI Super-Resolution
+
 Diffusion models have been increasingly explored for MRI super-resolution (SR) by formulating reconstruction as an iterative denoising process. Existing methods investigate different strategies to improve reconstruction fidelity and computational efficiency, 
 including arbitrary-scale reconstruction [9], latent diffusion for multi-contrast MRI SR [10], partial diffusion for efficient sampling [11], and progressive k-space reconstruction with diffusion denoising [12]. 
 Despite these advances, accurately recovering fine anatomical structures while maintaining consistency with the LR observation remains a major challenge.
@@ -135,8 +137,8 @@ to incorporate edge features into the reverse diffusion process. These designs d
 
 Although these methods have demonstrated the effectiveness of high-frequency modeling and adaptive anatomical guidance, their conditioning strategies and input requirements differ from those of ACP-DiffSR. In particular, ACP-DiffSR focuses on single-contrast MRI SR, 
 where anatomical information is extracted directly from the upsampled LR observation without requiring an additional reference contrast. Rather than generating high-frequency components independently through frequency-domain diffusion, 
-ACP-DiffSR integrates multi-scale anatomical representations and high-frequency structural prompts into a unified conditional diffusion framework. Its Gated Conditional Interaction (GCI) module further incorporates diffusion timestep information to regulate the 
-interaction between anatomical conditions and intermediate diffusion features throughout the reverse process.
+ACP-DiffSR integrates multi-scale anatomical representations and high-frequency structural prompts into a unified conditional diffusion framework. Its Gated Conditional Interaction (GCI) module further incorporates diffusion timestep information to regulate the interaction between anatomical conditions and intermediate diffusion features throughout the reverse process.
+
 2.2 Anatomical Guidance for MRI Reconstruction
 Anatomical priors have been widely investigated in MRI reconstruction to improve structural consistency and preserve fine anatomical details. Existing approaches typically derive guidance from edge maps, segmentation information, complementary MRI contrasts, 
 or learned feature representations. High-frequency prior modeling [16] explicitly exploits frequency-domain information to enhance the recovery of fine structures, whereas disentangled conditional diffusion models [17] and edge-guided approaches 
