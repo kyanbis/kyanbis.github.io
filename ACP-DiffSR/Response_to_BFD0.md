@@ -37,7 +37,7 @@ Response: Thanks for the comment. Following the suggestions of the reviewer, we 
 
 **Response to Comment 2:**
 
-Table 5. Reconstruction quality of four GCI variants on 1,000 test samples. Results are reported as mean ± standard deviation.
+Table 5. Reconstruction quality of four GCI variants on 1000 test samples. Results are reported as mean ± standard deviation.
 
 | Method                   |        PSNR (dB) |            SSIM |                 MAE |                HFEN | Inference time (s) |
 |:-------------------------|-----------------:|----------------:|--------------------:|--------------------:|-------------------:|
@@ -48,13 +48,12 @@ Table 5. Reconstruction quality of four GCI variants on 1,000 test samples. Resu
 
 4.5 Ablation Study on GCI Variants
 To examine the influence of different feature fusion strategies in the Gated Conditional Interaction (GCI) module, four variants were compared: Ungated Fusion, Fixed Fusion, Feature-dependent GCI, and Timestep-conditioned GCI. 
-All experiments were conducted on the same 1,000 test samples. Reconstruction quality was assessed using PSNR, SSIM, MAE, MSE, and HFEN, together with average inference time.
+All experiments were conducted on the same 1000 test samples. Reconstruction quality was assessed using PSNR, SSIM, MAE, MSE, and HFEN, together with average inference time.
 
 As reported in Table 5, Ungated Fusion provides the baseline performance, with a PSNR of 27.31 dB and an SSIM of 0.86. Introducing Fixed Fusion produces a modest improvement, with PSNR increasing to 27.34 dB. 
 MAE and HFEN also decrease slightly, indicating improved feature integration compared with direct ungated fusion.
 
-Feature-dependent GCI further improves reconstruction performance, achieving a PSNR of 27.46 dB and an MAE of 0.0296. It also yields an HFEN of 0.0906. These results show the benefit of adapting feature contributions according to the extracted feature representations. T
-he corresponding inference time is reduced to 5.09 s, compared with 6.22 s for Ungated Fusion.
+Feature-dependent GCI further improves reconstruction performance, achieving a PSNR of 27.43 dB and an MAE of 0.0296. It also yields an HFEN of 0.0906. These results show the benefit of adapting feature contributions according to the extracted feature representations. The corresponding inference time is reduced to 5.09 s, compared with 6.22 s for Ungated Fusion.
 
 Timestep-conditioned GCI achieves comparable reconstruction quality, with a PSNR of 27.46 dB and an SSIM of 0.86. Its MAE and HFEN are 0.0297 and 0.0905, respectively. More notably, it achieves the shortest average inference time of 4.81 s among the four variants. 
 Compared with Ungated Fusion, this represents a reduction of approximately 22.7\% in inference time. It is also approximately 5.5\% faster than Feature-dependent GCI.
@@ -78,7 +77,7 @@ Table 6. Sensitivity analysis of timestep conditioning on 1000 test samples.
 To investigate the effect of timestep conditioning on reconstruction performance, three settings were evaluated: Correct, Fixed, and Shuffled. The evaluation was conducted on 1,000 test samples using PSNR, SSIM, MSE, and HFEN as reconstruction metrics. Average inference time was also recorded.
 
 As reported in Table 6, the Correct condition achieves the highest PSNR of 27.46 dB and SSIM of 0.86, together with the lowest HFEN of 0.0907. Compared with the Fixed condition, it improves PSNR by 0.61 dB and SSIM by 0.05. 
-Compared with the Shuffled condition, the improvements are approximately 0.22 dB and 0.04, respectively. These results indicate that maintaining consistency between timestep information and the diffusion process is important for preserving structural details during reconstruction.
+Compared with the Shuffled condition, the improvements are approximately 0.21 dB and 0.04, respectively. These results indicate that maintaining consistency between timestep information and the diffusion process is important for preserving structural details during reconstruction.
 
 Although the Shuffled condition achieves the lowest MSE of 0.0030, its PSNR, SSIM, and HFEN remain inferior to those of the Correct condition. This suggests that timestep alignment has a more consistent benefit across multiple reconstruction metrics than relying on pixel-wise error alone.
 
@@ -140,6 +139,7 @@ where anatomical information is extracted directly from the upsampled LR observa
 ACP-DiffSR integrates multi-scale anatomical representations and high-frequency structural prompts into a unified conditional diffusion framework. Its Gated Conditional Interaction (GCI) module further incorporates diffusion timestep information to regulate the interaction between anatomical conditions and intermediate diffusion features throughout the reverse process.
 
 2.2 Anatomical Guidance for MRI Reconstruction
+
 Anatomical priors have been widely investigated in MRI reconstruction to improve structural consistency and preserve fine anatomical details. Existing approaches typically derive guidance from edge maps, segmentation information, complementary MRI contrasts, 
 or learned feature representations. High-frequency prior modeling [16] explicitly exploits frequency-domain information to enhance the recovery of fine structures, whereas disentangled conditional diffusion models [17] and edge-guided approaches 
 \cite{b15,b25} incorporate structural information into the reconstruction process. Transformer-based contextual matching [18] and score-based generative models [19] further exploit contextual dependencies and image distributions.
@@ -171,7 +171,7 @@ Table 3. Ablation study of HFSP, GCI, and TANAF on the IXI-T1 dataset under ×2 
 
 To evaluate the contributions of HFSP, GCI, and TANAF, we conducted ablation experiments by removing each component individually from the complete ACP-DiffSR framework. The quantitative results are presented in Table~\ref{tab:ablation}.
 
-The baseline achieves 24.06 dB PSNR and 0.79 SSIM, with an HFEN of 0.1098. The full model improves these metrics to 27.62 dB, 0.90, and 0.07328, respectively. Removing HFSP reduces PSNR to 26.11 dB and increases HFEN to 0.0746, indicating 
+The baseline achieves 24.06 dB PSNR and 0.79 SSIM, with an HFEN of 0.1098. The full model improves these metrics to 27.62 dB, 0.90, and 0.0732, respectively. Removing HFSP reduces PSNR to 26.11 dB and increases HFEN to 0.0746, indicating 
 its contribution to high-frequency anatomical detail reconstruction. Without GCI, PSNR drops to 24.66 dB and SSIM to 0.81, representing the largest performance degradation among the three ablation settings. This highlights the importance of gated anatomical feature injection. 
 Removing TANAF also reduces PSNR to 25.96 dB and SSIM to 0.83, demonstrating the contribution of timestep-aware feature modulation to the reverse diffusion process.
 
